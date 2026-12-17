@@ -1,2 +1,0 @@
-# schemes
-old Scheme libraries
