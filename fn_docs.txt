@@ -1,8 +1,0 @@
-
-
-Hey, there's way too much going on in these files 
-to document here. Fortunately, most of the functions
-have sufficient documentation in the code comments.
-
-Good luck.
-Neal
