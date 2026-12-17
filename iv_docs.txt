@@ -1,0 +1,116 @@
+
+
+This file documents the contents of the files in the "iv_*" library.
+
+The "iv*" (pronounced ivy) libaray provides a nice interface for
+the interactive display of data in the format implemented in the 
+"mt_*" library of routines. It is intended to be run in "Ivyscm", 
+an extension of R4RS scheme that allows calls to OpenInventor routines.
+
+These functions will not run in a regular scheme; they require Ivyscm.
+This probably means that you have to be logged on to an SGI, too
+(I'm not aware of any ports of Ivyscm to other platforms). 
+
+The ivy functions merely extend the functionality of the functions in the
+"oi_*" library. If you don't need to build a 3D interface, you're definitely
+better off in "oi_*". Doubly so, since the code is not debugged as well.
+Triply so, since Ivyscm does not handle bugs in you code gracefully at all--
+dumps core like 3-mile-island.
+
+
+
+Still here? Okay. The functionality here attempts to mimic the "oi_*"
+functionality and behavior and terminology as much as possible. This 
+library is "oi_*", but using Ivyscm's OI extensions instead of the ASCII
+file thing. What will happen is, where the oi_* lib will write out to 
+a file, the iv_* lib will actually stir about internally and bring 
+up a window. The scheme interpreter will loop until you close the window.
+
+
+
+
+IMPORTANT AGAIN::
+	These routines ONLY work in ivySCM, so if you want
+to use a different Scheme, you have to use the "oi_*" libraries.
+
+
+
+DESCRIPTIONS OF FILES:
+
+	"iv_loader.scm" Load this file in order to load all of the
+"iv_*" functions-- for C geeks, think of this as your #include "iv_*".
+If you're getting a "file not found" error, make sure that the variable
+"homedir" (defined in the first line, so go ahead and look) is set
+to be the COMPLETE path of the directory holding all of the "iv_*" files.
+
+	"iv_objs.scm". This file contains graphical display objects
+and also some simplifying functions that use them.
+
+	"iv_vrml.scm" Corresponds to oi_vrml.scm in functionality;
+provides spheres,cones, geometric transforms, and separators. 
+
+*** NOTE: the name of this file does not imply that you can generate VRML
+from the iv_* libraries, because you can't. The name is only there to help
+you figure out where everything is.
+
+	"iv_display.scm" corresponds to oi_display.scm. Defines the 
+"iv-recite" function, which is one of only 2 window-creating function2 in the 
+whole library.
+
+	"iv_objs.scm" corresponds to "oi_objs"; contains a list of polygon-
+producing visualization objects.
+
+	"iv_labels.scm" corresponds to "oi_labels"; contains labeling objects.
+
+	"iv_viewer.scm" This file defines the "iv_viewer" routine, 
+the other window-creator. It takes the filename of an OI ASCII file as an 
+argument, and displays it.
+
+
+Again, since "iv_*" is patterned so closely after "oi_*", you're better
+off learning how to use oi first, and then moving to "iv_*".
+
+
+HOW YOU SHOULD PLAN ON USING CALLBACKS:
+
+1) You should make up a UNIQUE string for each different callback you want.
+
+2) You should prepare a function that TAKES NO ARGUMENTS.
+
+3) Put the two in a list and pass it to the visible object as the 
+	"callback arg"
+
+4) When the main routine detects a click, it will set a global parameter,
+	*iv-cb-point*, which is the point clicked upon.
+
+5) the visible object will return a pointer to its root node;
+	don't worry about that.
+
+
+
+HOW TO FIND OUT WHAT THE ROUTINES ARE DOING:
+
+1) Have your copy of "The Inventor Mentor" handy.
+2) Have your printout of "ivyscm.doc.ps" handy.
+3) Read them.
+4) Look at the corresponding functions in "oi_*", since they're 
+	mostly the same.
+
+The major differences are:
+	1) The "iv_*" objects build node trees instead of returning
+a message-accepting object. 
+	2) The display objects can be associated with a "callback", 
+a function that gets called when you click on it. The callback functions
+are not allowed to take any parameters. Consult the in-code comments
+to see how functions are matched up to what you see.
+	3) The use of the (-> node 'function-name) syntax, which is 
+documented in "ivyscm.doc.ps".
+
+
+Good luck, 
+Neal
+mcdonald@cgrg.ohio-state.edu
+March 22, 1996
+
+
+

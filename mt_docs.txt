@@ -1,0 +1,51 @@
+
+Docs for Neal's "mt_*" programs:
+
+The "mt_*" (pronounced "minty") library implements functions
+that create and manipulate the point-list family of objects.
+
+For docs on this data structure, look at the README file in this
+directory. Read that before this.
+
+
+Porting info:
+	All routines are R4RS, which means there is no random-
+number generator. "slib_loader.scm" defines one, but it's not part 
+of this library. Also see the comment on "mt_loader.scm".
+
+
+List of files/contents:
+
+
+	"mt_loader.scm": This file is a scheme program
+that loads all the files in the minty library. For it to work
+correctly, the variable "homedir" should be the complete path name
+of the directory containing the files "mt_*.scm".
+
+	"mt_lorenz.scm": this file contains equations from 
+"the book" and allows you to make point-lists that follow 
+trajectories from Lorenz's equations.
+
+	"mt_matrix.scm": Functions that manipulate matrices.
+A matrix, in this format, is a list or rows. A row is a list 
+of the entries in a row. Add, subtract, multiply, etc.
+
+	"mt_pts.scm": Functions manipulating point-lists, including
+geometric transforms and mapping functions.
+
+	"mt_splines.scm": functions implementing Catmull-Rom
+and NURB Splines. The c-r splines are also used for generating 
+parametric surfaces and free-form deformations. There are also 
+a few resampling routines-- ways of generating interpolated point-lists
+from other point-lists.
+
+	"mt_vectors.scm": Functions manipulating Neal-format vectors,
+which are lists of coordinates:
+	(0.0, 0.1, 0.2) is (list 0.0 0.1 0.2) in this format.
+Implements dot products and stuff like that.
+	Careful! these functions have a "v-" suffix, instead of the 
+standard "mt-" suffix.
+
+
+	
+	

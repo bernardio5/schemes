@@ -1,0 +1,119 @@
+
+
+This file is the first part of the documentation for the "oi_*" 
+library of scheme functions.
+
+This document assumes that you are familiar with the "mt_*"
+library, so I'll go write that one first.... okay, I'm back.
+
+
+The "oi_*.scm" files allow you to generate both OpenInventor
+ASCII-format files or VRML 1.0 files from any R4RS Scheme.
+To view these files, you'll need some kind of third-party software.
+
+For viewing OI ASCII, I've installed a program called "vr" on the 
+CIS SGI's; vr is SGI's OpenInventor SceneViewer program, whose source
+is included in any OpenInventor distribution. 
+
+I decided to also support VRML, for several reasons:
+	1) There are many, many VRML browsers, and some of them don't even
+require an SGI.
+	2) VRML is a more stable standard than OI ASCII. In fact, 
+the subset of OI ASCII that is VRML 1.0 has probably been stabilized 
+by VRML's success.
+	3) VRML makes an impressive web page for my boss.
+	4) VRML V2.0 will be even more stable, I hope, should be 
+backwards-compatible with VRML V1.0 (isn't-- jerks), and will add 
+event-handling functionality that will make the "iv_*" library unnecessary.
+	5) Some VRML browsers are free, but OI never is.
+
+
+The "oi_*" libraries do not provide access to the interface-building
+components of OpenInventor (how can a text file be interactive anyway?),
+but they make up for that by being much easier to use, write and debug.
+
+Anyway, here's a skeleton program. It makes a unit sphere centered at
+(2, 2, 2) and a unit axis:
+
+---
+(load "libs/oi_loader.scm")
+(oi-recite 'iv
+	   "test"
+	   (oi-axis-obj "label-x" "y-label" "z mark" 0.2 1.0 1.0 1.0)
+	   (oi-translation (list 1 1 1))
+	   (oi-sphere)
+	)	
+
+
+---
+
+Enter this text into a scheme session running in the parent directory
+of the directory containing the "oi_*.scm" files. It will make a 
+file called "test.iv", which will be OI ASCII.
+
+Then, run some viewer and take a look!
+
+What this code does is, 1) create an "axis object" 2) create a translation
+and a sphere object, and 3) tell each object in turn to output its text, 
+in OI ASCII format, to the file "test.iv".
+
+The goal of your code , when you're using "oi*", is the creation
+of specially-formatted text, using a set of message-passing scheme objects
+called "visualization objects". The function "oi-axis-obj", above, 
+returns an axis object that, when given the 'recite message, prints OI
+ASCII text representing a coordinate axis to a file. The "oi-recite" function
+sends that message to each of the viz objects.
+
+
+
+
+
+
+CONTENTS OF THE FILES:
+
+oi_loader.scm  : A file that loads all the other "oi_*" routines-- 
+		a #include file for you C geeks. If you're getting 
+		"file not found" errors, edit this file so that the 
+		"homedir" variable is set to the COMPLETE path name
+		of the directory containing all the "oi_*" files. 
+
+oi_file.scm    : A set of routines that help format text output.
+		Very low-level, well debugged, don't mess with them.
+
+oi_poly_objs.scm : scrap visualization objects. Scavenge if you like, 
+		but don't load them.
+
+oi_motion.scm  : experiments with adding motion to the files. NOT VRML
+		COMPATIBLE. Will certainly become obsolete when VRML 2.0
+		comes out.
+		
+oi_display.scm : defines the "oi-recite" routine.
+
+oi_vrml.scm : defines the supported part of the VRML spec. These routines
+		will allow you to build scenes using the primitive object
+		types-- cones, cubes, and spheres-- and some transformations,
+		but polygons require sterner code measures
+
+oi_objs.scm : defines the viz objects you need to display polygons.
+		There are _many_ routines in here, each one returning
+		a message-accepting object. Take a look, define your own.
+
+oi_labels.scm : defines viz objects to use a lables-- axes, text, etc.
+		Uses oi_vrml.scm's routines extensively. Take a look, 
+		define your own.
+
+oi_props.scm: Semi-documented viz objects that do nice things.
+
+By far the most important files to understand (if you're going to
+try to understand all this code) are oi_display, oi_vrml, and oi_objs;
+the rest is chump change.
+
+
+
+
+The file "vrml.spec.txt" is the VRML V1.0 spec, which could be helpful.
+Look also at "http://www.sdsc.edu/vrml/" for more information.
+
+good luck, 
+Neal McDonald
+March 22, 1996

@@ -1,0 +1,23 @@
+
+
+This file is the documentation for the "sc_*" library of
+scheme functions.
+
+There are three files, written in R4Rs Scheme. The "sc"
+stands for interface; these files generate scripts!
+
+"sc_ray.scm" contains routines for generating scripts for the 
+"RayShade" family of programs.
+
+"sc_xp.scm" contains routines for making scripts for Pete Carswell's
+"xpost" program.
+
+"sc_parts.scm" contains routines for scripting programs that
+use Neal McDonald's particle system library.
+
+
+More documentation is contained within the files themselves.
+
+Neal McDonald
+march 10, 1996
+

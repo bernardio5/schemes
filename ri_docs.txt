@@ -1,0 +1,56 @@
+
+
+The secret is this: this library does not really make rib files,
+it make input scripts of a particle system generator of mine, 
+which itself can generate RIB's.
+
+So there's a structure to impose here. This library's output
+generates both particle systems and objects to be attached to 
+particles. We want to be able to animate these objects.
+
+So the files will come in two sections: part-sys-building
+and part-sys-running. 
+
+The build section generates commands from the "ri_parts.scm"
+collection, using whatever means at our disposal. Also, one can define 
+objects that do not change from frame to frame.
+
+The run section generates RIB frames. Information in a frame 
+can come from two sources: scheme and parts. To integrate this, 
+we have to split each "Frame" into 3 parts, obj definitions, 
+lighting, and instancing, genrate one of each from parts and SCM, 
+amd interleave them. This means having scheme generate its leaves
+in such a way that the parts can easily copy them through correctly.
+
+
+SO! Syntax for "parts" input:
+
+1) A line that starts with "! " is copied through into the output RIB.
+
+2) A line that starts with "$ " marks the beginning of a multi-line 
+    copy-through inside a frame. There need to be 3 for each frame, in 
+    this order: defining objects, defining lights, defining instances.
+    These sections are terminated with a "&"
+
+    These sections should occur only immediately after a "run" statement, 
+    and there should be exactly one (set of 3) per generated frame.
+
+
+
+This requires a new program syntax. We're still using routine-objects
+as in oi_*.scm, but with a new file-generating routine:
+
+(ri-make-rib file-name frame-name
+	     particle-making-commands-1
+	     (run start-time time-step-size number-of-ticks ticks-per-frame
+		  object-making-code-1
+		  light-making-code-1
+		  instancing-code-1
+		  )
+
+	     repeat pairs for as long as you like
+
+	     )
+
+
+The frames will be given names "frame-name.n", where n is the frame number.

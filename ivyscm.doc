@@ -1,0 +1,582 @@
+%!PS-Adobe-1.0
+%%Creator: wynonna:mcdonald (David N McDonald,101 Curl #819,,2939174)
+%%Title: Ivy.doc
+%%CreationDate: Fri Feb  9 17:26:48 1996
+%%DocumentFonts: Courier-Bold Courier
+% Start of enscript.pro -- prolog for text file translator
+% Copyright (c) 1984,1985,1987 Adobe Systems Incorporated. All Rights Reserved. 
+% GOVERNMENT END USERS: See Notice file in TranScript library directory
+% -- probably /usr/lib/ps/Notice
+% RCSID: $Header: /src_trees/cypress/att/usr/src/apps/trscript/lib/RCS/enscript.pro,v 1.2 89/04/26 19:31:56 wiltse Exp $
+save/EnscriptJob exch def
+/StartEnscriptDoc{$enscript begin}def
+/$enscript 50 dict def $enscript begin
+/EndEnscriptDoc{end}def
+/S/show load def
+/X{exch 0 rmoveto S}def
+/Y{exch 0 exch rmoveto S}def
+/B{3 1 roll moveto S}def
+/F{$fd exch get setfont}def
+/StartPage{/svpg save def .05 dup scale}def
+/EndPage{svpg restore showpage}def
+/DoPreFeed{/statusdict where{pop
+ statusdict/prefeed known{statusdict exch/prefeed exch put 0}if}if pop}def
+/Landscape{90 rotate 0 -15840 translate}def
+/SetUpFonts
+ {dup/$fd exch array def{findfont exch scalefont $fd 3 1 roll put}repeat}def
+/InitGaudy{/TwoColumn exch def /BarLength exch def
+ /ftD /Times-Bold findfont 12 UP scalefont def
+ /ftF /Times-Roman findfont 14 UP scalefont def
+ /ftP /Helvetica-Bold findfont 30 UP scalefont def}def
+/U{1440 mul}def
+/UP{U 72 div}def
+/LB{/pts exch UP def /charcolor exch def /boxcolor exch def /font exch def
+ /label exch def /dy exch def /dx exch def /lly exch def /llx exch def
+ gsave boxcolor setgray
+ llx lly moveto dx 0 rlineto 0 dy rlineto dx neg 0 rlineto closepath fill
+ /lines label length def
+ /yp lly dy add dy lines pts mul sub 2 div sub pts .85 mul sub def
+ font setfont charcolor setgray
+ label {dup stringwidth pop 2 div llx dx 2 div add exch sub yp moveto show
+   /yp yp pts sub def}forall grestore}def
+/Gaudy{/Page exch def /Date exch def /File exch def /Comment exch def
+ .25 U 10.2 U BarLength .1 sub U .25 U [File] ftF .97 0 14 LB
+ .25 U 10.45 U BarLength .1 sub U .25 U [Comment] ftF 1 0 14 LB
+ .25 U 10.2 U 1 U .5 U Date ftD .7 0 12 LB
+ BarLength .75 sub U 10.2 U 1 U .5 U [Page] ftP .7 1 30 LB
+ TwoColumn{BarLength 2 div .19 add U 10.2 U moveto 0 -10 U rlineto stroke}if
+}def
+end
+StartEnscriptDoc % end fixed prolog
+1 200 /Courier-Bold
+0 200 /Courier
+2 SetUpFonts
+%%EndProlog
+%%Page: ? 1
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        1)B
+0 F
+900 14460(Documentation for Ivy version 1.3)B
+2760(Kenneth B. Russell)X
+900 14240(November 8, 1995)B
+4800(kbrussel@media.mit.edu)X
+900 14020(------)B
+900 13580(Contents)B
+-440(i.)Y
+720(Version History)X
+1860 12920(I.)B
+720(Description of the Ivy Package)X
+1860 12700(II.)B
+600(Syntactical Conventions)X
+1860 12480(III.)B
+480(Notable Omissions)X
+1860 12260(IV.)B
+600(Compiling Ivy)X
+1860 12040(V.)B
+720(Sample Programs and Included Packages)X
+1860 11820(VI.)B
+600(Using Callbacks From Within Scheme)X
+900 11380(---)B
+900 10940(Important notes in this document are preceded by "***".)B
+900 10720(Section V \(which is brief\) contains some useful information on getting)B
+900 10500(started with Ivy.)B
+900 10060(---)B
+900 9620(Section i. Version History)B
+900 9180(1.3)B
+1860 8960(- Garbage collection of C++ objects now works.)B
+1860 8740(- Added file \(InventorInit.scm\) for declaration of most \(if not)B
+900 8520(all\) enumerations in the Inventor Toolkit \(i.e. SoXtViewer::BROWSER\), and)B
+900 8300(most macros \(i.e. SO_KEY_PRESS_EVENT\).)B
+1860 8080(- Added \(void-null\) procedure for getting a NULL pointer in Scheme.)B
+1860 7860(- Converted most of the Inventor Mentor examples to Scheme.)B
+1860 7640(- Fixed missing methods in some of the SoContatenate engines.)B
+1860 7420(- Added support for SoCalculator.)B
+1860 7200(- Added general predicate \(C++-object? obj\).)B
+1860 6980(- Includes a Tetris game written in Scheme.)B
+900 6540(1.2)B
+1860 6320(- Fixed a bug which caused accessors for some methods to get lost.)B
+1860 6100(- Added support for nearly all Inventor callbacks so they can be)B
+900 5880(accessed from within Scheme; the IvyExtras and IvyExtrasInterface)B
+900 5660(libraries.)B
+1860 5440(- Added predicate procedures \(i.e. "soseparator?"\))B
+1860 5220(- Fixed \(again\) and ultimately disabled garbage collection)B
+900 5000(routines. They will not work properly yet.)B
+900 4560(1.1)B
+1860 4340(- Added support for optional arguments to functions)B
+1860 4120(- Fixed garbage collection and type casting functions for Ivy)B
+900 3900(backend)B
+1860 3680(- Added supporting classes for calling Scheme from C++)B
+1860 3460(- Fixed support for SbTime)B
+1860 3240(- Includes IvyView, a sample Inventor viewer using the Ivy backend)B
+900 3020(to embed Scheme code in Inventor files)B
+900 2580(1.0)B
+1860 2360(- Initial public release)B
+900 1920(---)B
+900 1480(Section I. Description of the Ivy Package)B
+1860 1040(Ivy is a Scheme binding for Open Inventor. From the Scheme home)B
+900 820(page at http://www-swiss.ai.mit.edu/scheme-home.html:)B
+EndPage
+%%Page: ? 2
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        2)B
+0 F
+1860 14460("Scheme is a statically scoped and properly tail-recursive dialect)B
+900 14240(of the Lisp programming language invented by Guy Lewis Steele Jr. and)B
+900 14020(Gerald Jay Sussman. It was designed to have an exceptionally clear and)B
+900 13800(simple semantics and few different ways to form expressions. A wide variety)B
+900 13580(of programming paradigms, including imperative, functional, and message)B
+900 13360(passing styles, find convenient expression in Scheme.")B
+1860 12920(Open Inventor is a 3D graphics toolkit based on OpenGL, an API for)B
+900 12700(creating programs which use both 2D and 3D graphics. OpenGL is currently)B
+900 12480(being ported to several platforms from the original Silicon Graphics)B
+900 12260(workstations. Open Inventor provides a large set of C++ classes which make)B
+900 12040(developing sophisticated, interactive programs using 3D computer graphics)B
+900 11820(much easier than ever before.)B
+1860 11380(The Ivy package provides a Scheme interface to nearly all of the)B
+900 11160(Open Inventor classes. This means several things:)B
+1860 10720(- You can interactively edit Inventor programs and scene graphs,)B
+900 10500(because Scheme is an interpreted language.)B
+1860 10280(- You can include Scheme code in Inventor scene graphs. This allows)B
+900 10060(the possibility of including real computational code inside of an Open)B
+900 9840(Inventor file.)B
+1860 9620(- You can create callbacks which execute Scheme code rather than)B
+900 9400(call a C function. These callbacks can then be interactively modified at)B
+900 9180(run time.)B
+1860 8960(- You will never, ever have to write an interactive text-based)B
+900 8740(interface for an Open Inventor program, ever again.)B
+1860 8300(Ivy works by providing a consistent interface to the member)B
+900 8080(functions and class variables of the Open Inventor classes. The underlying)B
+900 7860(C++ functions are called from the Scheme backend. From the user's point of)B
+900 7640(view, hopefully, all that will need to be learned is a simple syntactical)B
+900 7420(change.)B
+1860 6980(Ivy is implemented as an extension to Aubrey Jaffer's SCM Scheme)B
+900 6760(interpreter. A modified version of scm4e1 is included within the Ivy)B
+900 6540(distribution. However, all the differences from the original SCM)B
+900 6320(distribution are enumerated in SCM/README.MODIFICATIONS, so you can obtain)B
+900 6100(the original distribution and modify it to work with Ivy if you wish.)B
+1860 5660(Please read the enclosed LICENSE file for terms of usage of the Ivy)B
+900 5440(system. Ivy is copyrighted under the GNU Public License; see the file)B
+900 5220(LICENSE for more details. Most importantly, Ivy comes with ABSOLUTELY NO)B
+900 5000(WARRANTY; see the file LICENSE for details.)B
+900 4560(---)B
+900 4120(Section II. Syntactical Conventions)B
+1860 3680(Let's take a simple class as an example:)B
+1860 3240(class Foo {)B
+1860 3020(public:)B
+2820 2800(int memberFunction\(\);)B
+2820 2580(Yabba *class_variable;)B
+1860 2360(};)B
+900 1920(The Scheme interface to this class becomes)B
+1860 1480(\(define my-foo \(new-foo\)\))B
+1860 1260(\(define my-int \(-> my-foo 'memberfunction\)\))B
+1860 1040(\(define my-yabba \(-> my-foo 'class_variable\)\))B
+900 600(The arrow operator "->" is used to gain access to both member functions and)B
+EndPage
+%%Page: ? 3
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        3)B
+0 F
+900 14460(class variables. There is no notion of pointers or dereferencing in Scheme;)B
+900 14240(all this is handled in the backend. All the user must do is make sure the)B
+900 14020(types of arguments to functions are correct. The backend provides type)B
+900 13800(checking, so the interpreter will cleanly signal an error if an object of)B
+900 13580(the wrong type is passed into a function.)B
+1860 13140(Where possible, Scheme analogues of C data structures have been)B
+900 12920(used to provide easy access to member functions. For example:)B
+1860 12480(> \(define my-vec \(new-sbvec3f 3 4 5\)\))B
+1860 12260(> \(-> my-vec 'getvalue\))B
+1860 12040(#\(3.0 4.0 5.0\))B
+900 11600(The member function getValue of the class SbVec3f ordinarily returns a)B
+900 11380(pointer to a float, which is assumed to be an a C array of length 3. This)B
+900 11160(is converted by the Ivy backend into a Scheme vector and returned to the)B
+900 10940(interpreter.)B
+1860 10500(Rules for the conversion of C to Scheme data types are as)B
+900 10280(follows. Think of these in the context of passing arguments into C)B
+900 10060(functions from Scheme.)B
+1860 9620(- C ints match Scheme immediate integer values.)B
+1860 9400(- C floats match either Scheme integer values or Scheme floating)B
+900 9180(point values. References to C floats match only Scheme floating point)B
+900 8960(values.)B
+1860 8740(- C strings match Scheme strings \(i.e. text surrounded by double)B
+900 8520(quotes\).)B
+-220(- C chars match Scheme immediate characters.)Y
+1860 8080(- Fixed length C arrays match Scheme vectors containing elements of)B
+900 7860(the appropriate type. Variable length C arrays are not yet supported and, in)B
+900 7640(many cases, accessors for the C++ functions utilizing variable length C)B
+900 7420(arrays have not been created.)B
+1860 7200(- All other data types \(i.e. Inventor classes, as well as various X)B
+900 6980(toolkit types used in the SoXt classes\) are represented as "objects". The)B
+900 6760(internal representation for these types \(pointers\) should hopefully be)B
+900 6540(irrelevant.)B
+1860 6320(- Enumerations are expressed as integer values.)B
+1860 5880(Here's an example utilizing the Inventor classes \(hello-cone.scm\):)B
+1860 5440(> \(define my-sep \(new-soseparator\)\))B
+1860 5220(> \(-> my-sep 'ref\))B
+1860 5000(> \(define my-cone \(new-socone\)\))B
+1860 4780(> \(-> my-sep 'addchild my-cone\))B
+1860 4560(> \(define my-viewer \(new-soxtexaminerviewer\)\))B
+1860 4340(> \(-> my-viewer 'setscenegraph my-sep\))B
+1860 4120(> \(-> my-viewer 'show\))B
+900 3680(This simple program illustrates the general scheme for allocating new)B
+900 3460(objects \(new-<object type>\) as well as the calling interface for member)B
+900 3240(functions.)B
+900 2800(***)B
+600(When ivyscm is run, it creates an IdleSensor which checks standard)X
+900 2580(input for user input and, if any is found, calls the read-eval-print-loop)B
+900 2360(of the Scheme interpreter one time. This allows user interaction via the)B
+900 2140(interpreter even after the Inventor main loop has been entered. One quirk)B
+900 1920(in this interface is that if an incomplete or erroneous input is passed to)B
+900 1700(the interpreter after the Inventor main loop has been entered, the Inventor)B
+900 1480(application will pause until an expression evaluating successfully has been)B
+900 1260(entered. To get around this, try typing a number into the interpreter if)B
+900 1040(your application freezes.)B
+1860 600(C supports \(and sometimes requires\) passing arguments to functions)B
+EndPage
+%%Page: ? 4
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        4)B
+0 F
+900 14460(by reference rather than by value; in other words, the parameter can be)B
+900 14240(mutated inside the function. Scheme ordinarily only allows passing of)B
+900 14020(arguments by value. This paradigm provides a very elegant approach to)B
+900 13800(programming, but unfortunately it is incompatible with many C)B
+900 13580(functions. For this reason, the backend to Ivy actually allows mutation of)B
+900 13360(parameters passed to C++ functions. As an example:)B
+1860 12920(> \(define my-vec \(new-sbvec3f 3 4 5\)\))B
+1860 12700(> \(define x 0.0\))B
+1860 12480(> \(define y 0.0\))B
+1860 12260(> \(define z 0.0\))B
+1860 12040(> \(-> my-vec 'getvalue x y z\))B
+1860 11820(> x)B
+1860 11600(3.0)B
+900 11160(This can cause all sorts of unpleasant side effects in your Scheme)B
+900 10940(programs. For example:)B
+1860 10500(> \(define my-vec \(new-sbvec3f 3 4 5\)\))B
+1860 10280(> \(define x 0.0\))B
+1860 10060(> \(define y 0.0\))B
+1860 9840(> \(define z 0.0\))B
+1860 9620(> \(define my-list \(list x y z\)\))B
+1860 9400(> my-list)B
+1860 9180(\(0.0 0.0 0.0\))B
+1860 8960(> \(-> my-vec 'getvalue x y z\))B
+1860 8740(> x)B
+1860 8520(3.0)B
+1860 8300(> my-list)B
+1860 8080(\(3.0 4.0 5.0\))B
+900 7640(This kind of mutation is much more destructive than that provided by the)B
+900 7420(standard Scheme "set!". For that reason, I strongly discourage the use of)B
+900 7200(such functions where at all possible. Fortunately, Open Inventor often)B
+900 6980(provides several accessor methods for the internal values to Inventor)B
+900 6760(classes. For example, to get the internal values of the above vector in a)B
+900 6540(non-destructive fashion, one could call)B
+1860 6100(> \(define scheme-vec \(-> my-vec 'getvalue\)\))B
+1860 5880(> scheme-vec)B
+1860 5660(#\(3.0 4.0 5.0\))B
+900 5220(This Scheme vector can be mutated without affecting the internal values in)B
+900 5000(my-vec.)B
+1860 4560(Overloaded functions are handled transparently in the Ivy backend,)B
+900 4340(which checks the incoming arguments from Scheme and attempts to find the)B
+900 4120(desired member function.)B
+1860 3680(Operator functions are called in the same fashion as other)B
+900 3460(functions, with two exceptions:)B
+1860 3020(> \(define vec1 \(new-sbvec3f 1 2 3\)\))B
+1860 2800(> \(define vec2 \(new-sbvec3f 2 3 4\)\))B
+1860 2580(> \(define my-vec3 \(-> vec1 'operator+ vec2\)\))B
+1860 2360(> \(-> my-vec3 'getvalue\))B
+1860 2140(#\(3.0 5.0 7.0\))B
+900 1700(*** operator\(\) and operator[] have been renamed to operator-parens and)B
+900 1480(operator-brackets by necessity.)B
+1860 1040(As another example, here's how to set a field:)B
+1860 600(> \(define my-transform \(new-sotransform\)\))B
+EndPage
+%%Page: ? 5
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        5)B
+0 F
+1860 14460(> \(-> \(-> my-transform 'translation\) 'setvalue 1 2 3\))B
+1860 14020(Class variables which are basic C data types most likely can not be)B
+900 13800(mutated. This is not a problem with Inventor, however, where each field is)B
+900 13580(actually a class having set and get functions.)B
+1860 13140(Each class has a type casting function defined which returns a new)B
+900 12920(Scheme object with the desired type tag. As an example:)B
+1860 12480(> \(SoDB::init\))B
+1860 12260(> \(define my-list \(new-SbPList\)\))B
+1860 12040(> \(define my-sep \(new-SoSeparator\)\))B
+1860 11820(> \(-> my-list 'append my-sep\))B
+1860 11600(ERROR: SCM_SbPList_append: Wrong type in arg2 \(see errobj\))B
+1860 11380(> \(-> my-list 'append \(void-cast my-sep\)\))B
+1860 11160(>)B
+900 10720(By using the type casting functions, you can shoot yourself in the foot just)B
+900 10500(as effectively as you could otherwise do in C.)B
+1860 10060(Ivy provides the notion of a null pointer in Scheme. To get a null)B
+900 9840(pointer of type "void", call the following procedure:)B
+1860 9400(> \(void-null\))B
+1860 9180(#<void: 0>)B
+1860 8960(> )B
+900 8520(This pointer can be compared with other C++ pointers by using the above)B
+900 8300(mentioned type casting procedures and the equal? predicate. As an example,)B
+900 8080(here is a fragment from a procedure which reads in an Inventor file:)B
+1860 7640(> \(define my-graph \(SoDB::readAll my-scene-input\)\))B
+1860 7420(;; Let's assume this read failed)B
+1860 7200(> \(if \(equal? my-graph \(SoSeparator-cast \(void-null\)\)\))B
+2580 6980(\(display "Read failed\\n"\))B
+2580 6760(\(display "Read succeeded\\n"\)\))B
+1860 6540(Read failed)B
+1860 6320(>)B
+900 5880(---)B
+900 5440(Section III. Notable Omissions)B
+1860 5000(Certain classes have been defined as "opaque data types", which)B
+900 4780(means that they can be passed into and returned from functions, but can not)B
+900 4560(be instantiated and have no member functions. The opaque data types include)B
+900 4340(all Inventor callbacks \(i.e. C function pointers\). However, the IvyExtras)B
+900 4120(library provides support for setting up callbacks which call Scheme code)B
+900 3900(rather than C++ code.)B
+1860 3460(The complete list of opaque data types is:)B
+2820 3020(void)B
+2820 2800(FILE)B
+2820 2580(fd)B
+2820 2360(timeval)B
+2820 2140(ArgList)B
+2820 1920(Atom)B
+2820 1700(Display)B
+2820 1480(EventMask)B
+2820 1260(GLXContext)B
+2820 1040(SoCallbackCB)B
+2820 820(SoCallbackActionCB)B
+2820 600(SoCallbackListCB)B
+EndPage
+%%Page: ? 6
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        6)B
+0 F
+2820 14460(SoConcatenate)B
+2820 14240(SoDraggerCB)B
+2820 14020(SoElement)B
+2820 13800(SoEngineOutputData)B
+2820 13580(SoErrorCB)B
+2820 13360(SoEventCallbackCB)B
+2820 13140(SoFieldData)B
+2820 12920(SoGLRenderAbortCB)B
+2820 12700(SoGLRenderPassCB)B
+2820 12480(SoLineSegmentCB)B
+2820 12260(SoOutputReallocCB)B
+2820 12040(SoPointCB)B
+2820 11820(SoSceneManagerRenderCB)B
+2820 11600(SoSelectionClassCB)B
+2820 11380(SoSelectionPathCB)B
+2820 11160(SoSelectionPickCB)B
+2820 10940(SoSensorCB)B
+2820 10720(SoSensorManager)B
+2820 10500(SoTriangleCB)B
+2820 10280(SoXtClipboardPasteCB)B
+2820 10060(SoXtComponentCB)B
+2820 9840(SoXtDirectionalLightEditorCB)B
+2820 9620(SoXtMaterialEditorCB)B
+2820 9400(SoXtMaterialListCB)B
+2820 9180(SoXtPrintDialogCB)B
+2820 8960(SoXtRenderAreaEventCB)B
+2820 8740(SoXtViewerCB)B
+2820 8520(Time)B
+2820 8300(Widget)B
+2820 8080(Window)B
+2820 7860(XAnyEvent)B
+2820 7640(XEvent)B
+2820 7420(XVisualInfo)B
+2820 7200(XmString)B
+2820 6980(XtAppContext)B
+2820 6760(XtEventHandler)B
+2820 6540(XtPointer)B
+1860 6100(Note that the existence of a certain type as opaque does not)B
+900 5880(preclude its usage. For example, the Widget struct can be taken as the)B
+900 5660(return value from SoXt::init and passed into the constructor of a viewer)B
+900 5440(later \(although this practice is no longer recommended\).)B
+1860 5000(The scope of the Ivy package covers \(I believe\) all Inventor)B
+900 4780(classes in the man pages. Namely, all SoINTERNAL classes have been)B
+900 4560(deliberately ignored, as have been the SoINTERNAL and SoEXTENDER public)B
+900 4340(sections of all classes supported by the Ivy package. \(SoEXTENDER classes)B
+900 4120(were ignored as much as I needed to.\) This means that any classes defined)B
+900 3900(in /usr/include/Inventor/bundles, caches, and elements are not present in)B
+900 3680(the Ivy package.)B
+900 3240(***)B
+600(The getValues, setValues, and startEditing methods of all SoMFields)X
+900 3020(have been ignored, as they require variable length arrays to)B
+900 2800(function. However, please examine the file "InventorInit.scm", which)B
+900 2580(contains a replacement function, "set-mfield-values!", which effectively)B
+900 2360(replaces these methods for all MField classes.)B
+1860 1920(Some notes on specific classes which will definitely have problems:)B
+1860 1480(- SoOffscreenRenderer's getBuffer method will not work from)B
+900 1260(within Scheme. Most likely it will produce a string full of garbage.)B
+1860 1040(- SoOutput's setBuffer and getBuffer methods will not function.)B
+1860 820(- SoInput's setBuffer method will not work.)B
+1860 600(- SoSFImage's getValue method will return a garbage string.)B
+EndPage
+%%Page: ? 7
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        7)B
+0 F
+1860 14460(- SoCallbackAction's getTextureImage method will return a garbage)B
+900 14240(string.)B
+1860 14020(- SoXtRenderArea's setColorMap and setOverlayColorMap functions)B
+900 13800(do not have Scheme accessors.)B
+1860 13360(In general, any function requiring pointer arithmetic or utilizing)B
+900 13140(void pointers to indicate memory buffers will not work.)B
+900 12700(***)B
+600(Notes on "special cases":)X
+1860 12260(- SoCalculator is no longer an opaque data type. However, it has)B
+900 12040(fields which depend on case sensitivity. To give Scheme full access, all)B
+900 11820(lowercase fields are preceded by an underscore:)B
+1860 11380(SoCalculator *calc = new SoCalculator;)B
+1860 11160(calc->a.setValue\(4\);)B
+1860 10940(calc->A.setValue\(SbVec3f\(3,4,5\)\);)B
+1860 10500(becomes)B
+1860 10060(\(define my-calc \(new-SoCalculator\)\))B
+1860 9840(\(-> \(-> my-calc '_a\) 'setValue 4\))B
+1860 9620(\(-> \(-> my-calc 'a\) 'setValue \(new-SbVec3f 3 4 5\)\))B
+1860 9180(Some classes have enumerations which have the same name \(given case)B
+900 8960(insensitivity\) as a field. When these enumerations are defined in)B
+900 8740(InventorInit.scm \(loaded automatically at startup\), they are defined with)B
+900 8520(the word "ENUM_" prepended onto the name of the enumeration. The four cases)B
+900 8300(of this are:)B
+1860 7860(\(define SbViewVolume::ENUM_PERSPECTIVE 1\))B
+1860 7640(\(define SoBoolOperation::ENUM_A 2\))B
+1860 7420(\(define SoBoolOperation::ENUM_B 4\))B
+1860 7200(\(define SoSelection::ENUM_TOGGLE 1\))B
+900 6760(---)B
+900 6320(Section IV. Compiling Ivy)B
+1860 5880(To build the ivyscm executable, first cd into the Ivy directory and)B
+900 5660(type "make", then go out for dinner. The compile takes on the order of 45)B
+900 5440(minutes to complete, and requires approximately 60 MB of free disk)B
+900 5220(space. It is possible that disk space requirements may be reduced by)B
+900 5000(changing the compile options in the Makefile and turning off the debugging)B
+900 4780(option. The result will be a large number of object files as well as)B
+900 4560(libIvy.a. Feel free to remove the SCM_*.o files.)B
+1860 4120(Once libIvy.a is made, cd to the IvyExtras and IvyExtrasInterfaces)B
+900 3900(directories and type "make" in each. The IvyExtras library provides hooks)B
+900 3680(for the Inventor callbacks from within Scheme; the IvyExtrasInterface)B
+900 3460(library contains primarily the interface to the necessary information node)B
+900 3240(for all these callbacks, SchemeSoCBInfo.)B
+1860 2800(Then cd to the SCM directory and type "make". This will create the)B
+900 2580(run time library used in ivyscm.)B
+1860 2140(Finally, cd to the IvySCM directory and type "make". The compile)B
+900 1920(should proceed quickly, but the link takes about 10 minutes when compiling)B
+900 1700(over NFS. \(If you've got all your files on a local machine, everything will)B
+900 1480(hopefully speed up dramatically.\) The resulting executable is about 30)B
+900 1260(MB. Overall, approximately 100 MB of free disk space are required for a)B
+900 1040(successful compile.)B
+1860 600(To complete the installation, you should install the contents of)B
+EndPage
+%%Page: ? 8
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        8)B
+0 F
+900 14460("UsrLocalLib.tar.gz" into your /usr/local/lib directory. This archive)B
+900 14240(contains a directory named "UsrLocalLib"; inside that directory are two)B
+900 14020(subdirectories, named "scm" and "slib". Those two directories should be)B
+900 13800(installed in /usr/local/lib for IvySCM to operate properly. The slib)B
+900 13580(directory contains slib2a2, a library of Scheme routines; see the README)B
+900 13360(file contained within for details. The scm directory contains the various)B
+900 13140(initialization files for Ivy SCM, as well as files for supporting dynamic)B
+900 12920(linking and compiling Scheme to C via Hobbit. See the file)B
+900 12700("SCM/Hobbit/hobbit.doc" for more details.)B
+900 12260(---)B
+900 11820(Section V. Sample Code)B
+1860 11380(Some code samples are provided in the IvySCM directory to illustrate)B
+900 11160(the syntax of Ivy:)B
+1860 10720(bezier-surface.scm)B
+1860 10500(hello-cone.scm)B
+1860 10280(ivy-fern.scm)B
+1860 10060(recursive-fern.scm)B
+1860 9840(selection.scm)B
+1860 9620(tetris.scm)B
+1860 9400(ttt.scm)B
+900 8960(Setting field values is illustrated, as is the proper method for setting up)B
+900 8740(a SelectionPath callback from within Scheme \(selection.scm and ttt.scm\).)B
+1860 8300(The Mentor directory contains most of the Inventor Mentor code)B
+900 8080(examples converted into Scheme. These examples illustrate many features of)B
+900 7860(the toolkit; examining them is strongly recommended.)B
+1860 7420(Tetris.scm contains a Tetris game written entirely in)B
+900 7200(Scheme using the Open Inventor interface which Ivy provides. To try it out,)B
+900 6980(cd to the IvySCM directory and type)B
+1860 6540(% ivyscm tetris.scm)B
+900 6100(***)B
+600(I have included two Scheme packages with the Ivy distribution; one)X
+900 5880(is Aubrey Jaffer's slib, and is a library of Scheme code providing many)B
+900 5660(useful functions. This is installed in /usr/local/lib/slib by the)B
+900 5440(installation process described above. See the file)B
+900 5220(/usr/local/lib/slib/README for more information. The other is Tanel)B
+900 5000(Tammet's Scheme-to-C compiler "Hobbit", which provides an excellent method)B
+900 4780(of speeding up the execution of Scheme code. The required files are)B
+900 4560(installed in /usr/local/lib/scm by the installation process; the complete)B
+900 4340(package is included in the subdirectory "SCM/Hobbit". See the file)B
+900 4120("Hobbit/hobbit.doc" for more information.)B
+900 3680(***)B
+600(As of version 1.2, the method for initializing Inventor has changed)X
+900 3460(from previous versions of the Ivy library. SoXt::init\(\) and)B
+900 3240(SoXt::mainLoop\(\) have already been called once the interpreter \(ivyscm\))B
+900 3020(starts, and they should not be called from within Scheme. This was done to)B
+900 2800(make the interpreter more robust, as well as to provide an example of an)B
+900 2580(application which uses Scheme as an extension language.)B
+900 2140(---)B
+900 1700(Section VI. Using Callbacks From Within Scheme)B
+1860 1260(Ivy version 1.2 now includes two new libraries: IvyExtras and)B
+900 1040(IvyExtrasInterface. These libraries define an interface to nearly all of)B
+900 820(the Inventor callbacks, allowing the code for these callbacks to be written)B
+900 600(in Scheme.)B
+EndPage
+%%Page: ? 9
+StartPage
+1 F
+900 14900 (Ivy.doc        Fri Nov 10 23:52:46 1995        9)B
+0 F
+1860 14240(There is one generic Scheme callback for each type of callback;)B
+900 14020(information about which Scheme function to call is passed in the user data)B
+900 13800(argument via the SchemeSoCBInfo class \(which is a subclass of SoNode\). As)B
+900 13580(an example, here is code to set up a SelectionPath callback:)B
+1860 13140(\(try-load \(in-vicinity \(library-vicinity\) "format" )B
+3180 12920(\(scheme-file-suffix\)\)\))B
+1860 12700(\(define root \(new-soselection\)\))B
+1860 12480(\(-> root 'ref\))B
+1860 12260(\(define my-cube \(new-socube\)\))B
+1860 12040(\(-> root 'addchild my-cube\))B
+1860 11600(;; Scheme SelectionPath callback.)B
+1860 11380(;; note that this matches the prototype "void \(*\)\(void *, SoPath *\)".)B
+1860 11160(;; Here, data is defined as a "void" inside Scheme,)B
+1860 10940(;; and path is defined as an SoPath.)B
+1860 10500(\(define \(selection-callback data path\))B
+2100 10280(\(format #t "~%I got called~%"\))B
+2100 10060(\))B
+1860 9620(;; The SchemeSoCBInfo class \(defined in IvyExtras\) contains the )B
+1860 9400(;; information about which Scheme callback to call, as well as the)B
+1860 9180(;; "data" field for that callback \(defined as an SoSFNode within)B
+1860 8960(;; SchemeSoCBInfo\).)B
+1860 8740(;; In this example the above callback would be called with the same)B
+1860 8520(;; path a C callback would ordinarily get called with, and a NULL)B
+1860 8300(;; data argument.)B
+1860 8080(;; A non-null data argument can be passed via the)B
+1860 7860(;; SchemeSoCBInfo::affectsNode field. This is an SoSFNode whose)B
+1860 7640(;; contents are type cast to a void * before being passed to)B
+1860 7420(;; Scheme. )B
+1860 6980(\(define my-so-cb-info \(new-schemesocbinfo\)\))B
+1860 6760(\(-> my-so-cb-info 'ref\))B
+1860 6540(\(-> \(-> my-so-cb-info 'callbackname\) 'setvalue "selection-callback"\))B
+1860 6100(;; Standard calling syntax for getting a function pointer to the)B
+1860 5880(;; generic Scheme callback for an SoFooBarCB is)B
+1860 5660(;; \(get-scheme-foo-bar-cb\))B
+1860 5440(;; Note: must pass the SchemeSoCBInfo as a void.)B
+1860 5000(\(-> root 'addselectioncallback \(get-scheme-selection-path-cb\))B
+2340 4780(\(void-cast my-so-cb-info\)\))B
+1860 4340(\(define sel-viewer \(new-soxtexaminerviewer\)\))B
+1860 4120(\(-> sel-viewer 'setscenegraph root\))B
+1860 3900(\(-> sel-viewer 'show\))B
+EndPage
+%%Trailer
+EndEnscriptDoc
+EnscriptJob restore

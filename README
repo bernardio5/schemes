@@ -1,0 +1,304 @@
+
+
+Documentation for Neal McDonald's scheme code:
+
+
+These files are part of what I hope will be a large-scale, long-term
+effort to provide myself with a stable, easily-portable computer-art-making
+environment. With the tools here, I produce PostScript images, VRML .wrl's, 
+and scripts for various renderers. I have a whole list of goals for the system, 
+which I won't go into, but the system's desigh reflects my goals: it is made
+up of many small routines that generate simple data structures.
+
+
+As of June 2, I have 9975 lines of R4RS Scheme. 
+It is VERY MUCH a work in progress; if I waited to release 
+it until all of the bugs were gone, you'd never get it.
+That means a) feel free to debug and email me fixes,
+b) complaints will be ignored, c) if you want to help, 
+send me not fixes, but new algorithms.
+
+
+The code is many, many functions that work more-or-less
+independently, so the many, many bugs that exist do not 
+prevent the other stuff from being useful.
+The "demos" directory contains examples of how I use the routines.
+
+
+
+
+WHAT DOES THE CODE DO?
+The code is organized into five sets, which are identifiable by the
+first 2 letters of the filenames: mt_*, oi_*, fn_*, ps_*, and sc_*.
+
+
+
+The "mt_*" files implement basic vizualization data types and some math. 
+The "oi_*" files implement OpenInventor and VRML-generating routines.
+These two files are the best-debugged of the lot, and have high-level
+documentation in "mt_docs.txt" and "oi_docs.txt". They were written 
+while I was working in Feng Zhao's Project INSIGHT at Ohio State
+(http://www.cis.ohio-state.edu/~fz). The routines form the basis 
+for a Scheme-based visualization system to be run on SGI's. Most of the code
+for Project INSIGHT is included here. The code was written for him,
+and it appears here with his permission.
+
+The "fn_*" files do various fun stuff, and are documented by comments in the 
+files. The files "fn_psys*" and "fn_cmix.scm" are nonfunctional, but 
+the other files are well-tested. A lot of these routines generate 3D data.
+
+The "ps_*" files can be used to generate PostScript and EPS text files, 
+which can be printed or viewed using GhostView or something like it. 
+In general, the "ps_*", "oi_", and "sc_*" files are all concerned with 
+generating text files in various formats that can be interpreted as images;
+if you look at the code, you'll see that the code looks similar, 
+does a lot of the same things in the same way. 
+The "ps_*" routines just got a major overhaul and have a lot of debugging
+left to undergo, but you should be able to get some freaky pictures 
+out of them.
+
+The "sc_*" files are a total mess, but I might fix them someday, 
+and they're small, and it's easier to leave them where they are than
+take them out and keep track of them somewhere else. Of particular note 
+is the file "sc_ray.scm" which has allowed me to generate scripts for 
+the "RayShade" ray-tracer family of programs in the past. Haven't tried to
+use it lately.
+
+
+
+
+
+SO, IF THE THINGS ARE SO BUGGY, WHAT GOOD ARE THEY?
+
+Only parts are buggy; some parts work very very well, 
+and I've used that part to make enough art to get myself into the MFA
+program at Ohio State. Examples of VRML .wrl's generated via these libraries
+can be found at "http://www.cgrg.ohio-state.edu/~mcdonald/spaces.html".
+I am the only person I know of who is generating VRML procedurally.
+And soon, VRML 2.0 will be out, and the oi_* files will become tools for
+generating real-time animations. Which won't suck. :)
+
+
+
+
+
+
+This is the ALPHA release of these libraries. Please send bug FIXES to:
+	mcdonald@cis.ohio-state.edu
+NOT bug reports, since I'm already aware of a jillion. On the up side, 
+my scheme code is quite formulaic and un-hackish; if you know scheme, 
+you can probably just look at it and understand what it's doing ( and 
+what it's doing wrong). Be my guest to fix it.
+
+
+
+Before I try to document what all of this code does, I need to give you 
+ground-level information on what the data structures are.
+
+
+
+
+
+
+THE VIZ DATA TYPES:
+
+	In the discussion coming up, I might accidentally
+use the word "vector". A "vector" in R4RS Scheme is what C
+programmers call an array. My libraries don't use them, so
+for me, a "vector" is an entity from mathematics used to decribe
+multidimensional data,
+
+	A "point" (or "pt") is my data structure for vectors,
+the mathematical entities. A point is just a list of numbers.
+A point does not have a set dimensionality, but usually it will 
+be 3D.
+
+	A "point-list" ("pl") is simply a LISP list of "points".
+Note that this is not a structure that represents a spline or curve,
+since a point-list does not specify an interpolation method. 
+
+	Splines are not explicitly represented. What you do 
+instead is build a point list and interpolate it using a spline
+function. The function call is 
+	(mt_(some type of spline) point-list t).
+	This call would return the point on the spline corresponding
+to time t, which is in the range [0,1).
+
+	The hermetian splaine routines work very well. I have some 
+unworking NURBS code in there that needs to get fixed. There are also 
+sketches for faster spline implementations that save some state information, 
+but I haven't hammered them out yet either.
+
+	A "point-list-list" ("pll") is a list of point lists
+(you noticing a pattern here?).  These, again, do not explicitly
+represent surfaces, but are used to build surfaces.
+
+	Parametric surfaces can be built in exactly as many ways
+as there are to build splines. The call to obtain a point on the surface
+would go something like:
+	(mt_(spline type)_surf pll u v)
+
+	And then there are "point-list-list-lists" ("plll") that
+are many sheets of points, and can be converted into free-form-deformations
+via 
+	(mt_(spline type_vol) plll u v w).
+
+
+	All of these routines are as slow as Christmas.
+
+
+
+
+
+THE VIZ OBJECTS:
+
+
+	The goal of the visualization objects is to allow you to 
+generate data in the format described above, pick a standard way of 
+displaying the data, and make it just appear with a minimum of fuss.
+
+	To do this, you create a visualization object. This is a FUNCTION
+that takes one or more messages, stores data in itself, and displays itself
+when placed in the right context.
+
+	Right now, you only have the oi_* objects, which generate OpenInventor
+ASCII-format scene graphs, or VRML. These are ASCII text files that 
+represent 3D stuff. To view these files as 3D stuff, you need a viewer 
+program that understands VRML 1.0 or OpenInventor ASCII files. VRML browsers
+are becoming pretty common.
+
+
+
+
+
+
+HOW TO USE THE OI_* ROUTINES:
+
+	Run them in a scheme program.
+
+	To view your data, you give it to a function that uses it 
+to create a viz object. You can "define" a variable to hold on to the
+viz-ob, or you can create it inside the function that displays it.
+
+	This is the "oi-recite" function. 
+	"oi-recite" takes 3 or more arguments. The first argument is
+the type of output you want. If you give it the token "'vrml", you get
+a .wrl . If you give it a "'oi", you get an OpenInventor ASCII file.
+	The second argument is the output file's name, which will 
+automatically have the proper suffix attached to it, ".wrl" or ".oi".
+	The remaining arguments are viz-obs; there can be many of them. They
+all generate text in your output file, which can then be viewed in your 
+browser.
+
+
+
+
+
+
+The Viz Objects themselves:
+
+	There are four basic types, each taking a point-list-list as its
+argument: 
+		1) "track" objects are sets of line segments. Each point-list
+in the argument p-l-l is converted into a long segmented path of lines.
+	Each track can have any number of vertices.
+
+		2) "ribbon" objects are sheets of triangles. Each sheet is
+made by taking two consecutive point-lists in the point-list-list; the lines
+that would be explicitly drawn by a "track" object become the boundaries of 
+the ribons.
+(Hacker's note: This type is meant to use the "triangle strip" 
+OpenInventor primitive, which, unfortunately, VRML doesn't support;
+so I stuck with IndexedFaceSets)
+	Point-lists used to draw a ribbon must have the same number of 
+vertices. If one is shorter than the other, the unmatched points won't 
+be drawn.
+
+		3) "sheet" objects are also sheets of triangles, but where
+"ribbon" objecs have empty spaces between ribbons, "sheets" have more
+ triangles.
+	All of the point-lists in a p-l-l being displayed as a sheet MUST
+have the same number of points. I'm not responsible if you screw this up!
+
+		4) "triangle" objects take point-list-lists whose point-lists
+all contain 3 points. Each of these point-lists gets converted into a single
+triangle. These are really, reeeally alpha, as they do not exist.
+
+	Each of the four basic viz-objects come in 3 flavors:
+
+		1) The "colorized" versions will also insist upon
+having a list of colors-- each point-list, typically, can be a different
+color-- look at the actual routines to make sure.
+		2) The "mono" versions take a single color and make 
+the entire object that color.
+		3) The "black and white" versions take no color and 
+return a white object, which you should not try to look at on a white
+background, as it will be difficult to see.
+
+
+
+
+HOW TO SET UP:
+
+	Each of the libraries has a "loader" file that contains "load" 
+commands for each of the files in the library. The file "oi_loader.scm"
+looks like this:
+
+	(define homedir "/nfs/heinlein/record/mcdonald/schemelibs/")
+
+	(load (string-append homedir "helper.scm"))
+	(load (string-append homedir "oi_file.scm"))
+	(load (string-append homedir "oi_vrml.scm"))
+	(load (string-append homedir "oi_objs.scm"))
+	(load (string-append homedir "oi_labels.scm"))
+	(load (string-append homedir "oi_props.scm"))
+	(load (string-append homedir "oi_display.scm"))
+
+To get the oi_* library to work for you, change the "homedir" variable
+to be the full path name of whereever you've put the oi_* libraries.
+Please put them all in the same directory. 
+Then, load "oi_loader.scm" to load all the files. After you do this, 
+you can use all the functions.
+This is more of a pain than the SLIB way; I just haven't looked up how
+Jaffar does it yet.
+
+
+
+
+
+
+
+FURTHER READING:
+
+	Now, it's time to look at the various "*_docs.txt" files, which
+document specifics about each of the libraries. Read them in this order:
+	mt_docs.txt
+	oi_docs.txt
+	And then, realize that very few routines are more than 50 lines long, 
+and that most are heavily documented in the code. Also, look at the demos.
+
+	I've included the VRML spec: vrml.spec.txt, because you'll need it.
+SGI's book for OpenInventor, "The Inventor Mentor", wouldn't hurt, either.
+	
+	Yes, I know VRML 2.0 is no the way. I'll have v2_* ready late this
+summer. Won't that be fun! Of course, your PC won't be able to actually
+run these browsers until Spring of 2001, but you'll be ready.
+
+
+
+
+
+
+HOPE YOU LIKE IT
+
+Neal
+mcdonald@cis.ohio-state.edu
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,51 @@
+
+
+;;;;;;; Test code.. do not wash
+
+
+(load "fn_arr.scm")
+(load "fn_arr3d.scm")
+(load "mt_loader.scm")
+(load "oi_loader.scm")
+
+(define sph-a (gprim-sphere 1.0 (list 0.0 0.0 0.0)))
+(define sph-b (gprim-sphere 2.9 (list 0.1 0.0 0.0)))
+(define sph-c (gprim-sphere 2.8 (list 0.2 0.0 0.0)))
+(define sph-d (gprim-sphere 2.7 (list 0.3 0.0 0.0)))
+(define sph-e (gprim-sphere 2.6 (list 0.4 0.0 0.0)))
+(define sph-f (gprim-sphere 2.5 (list 0.5 0.0 0.0)))
+
+(define ray-a (ray-fan    (list 0.0 0.0 6.0)
+			  (list 0.0 3.0 0.0)
+			  (list 0.0 -3.0 0.0)
+			  ))
+(define ray-b (ray-fan    (list 0.0 0.0 6.0)
+			  (list 0.0 3.0 3.0)
+			  (list 0.0 -3.0 -3.0)
+			  ))
+(define ray-c (ray-spiral (list 0.0 0.0 -6.0)
+			  (list 0.0 4.0 4.0)
+			  (list 0.0 0.0 1.0)
+			  (list 4.0 0.0 0.0)
+			  1.0))
+
+(define a-pll (pl-from-ray ray-a sph-a 20))
+(define b-pll (pl-from-ray ray-b sph-a 20))
+(define c-pll (pl-from-ray ray-b sph-a 20))
+
+(define g-pll (list (list 0.0 0.0 0.0)
+		    (list 1.0 0.0 0.0)
+		    (list 1.0 1.0 0.0)
+		    (list 1.0 1.0 1.0)
+		    (list 0.0 1.0 1.0)
+		    (list 1.0 1.0 1.0)
+		    (list 1.0 0.0 1.0)
+		    (list 0.0 0.0 1.0)
+		    (list 0.0 1.0 1.0)))
+
+
+(oi-recite 'vrml "axis"
+	  (oi-pll->b-w-tracks (list a-pll b-pll g-pll))
+	  (oi-axis-obj "x" "y" "z" 0.3 2.0 2.0 2.0)
+	  )
+
